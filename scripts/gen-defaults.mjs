@@ -22,7 +22,7 @@ const out = {
 	works: DEFAULT_WORKS,
 	plans,
 	terms: [1, 2, 3].map((i) => both(`pricing.t${i}`)),
-	faq: [1, 2, 3, 4, 5].map((i) => ({ q: both(`faq.${i}.q`), a: both(`faq.${i}.a`) })),
+	faq: [1, 2, 3, 5].map((i) => ({ q: both(`faq.${i}.q`), a: both(`faq.${i}.a`) })),
 	contacts: CONTACTS,
 	photo: '/me-2.jpg',
 };

@@ -13,8 +13,6 @@ export const sectionTranslations = {
 		'about.p1': 'I’m Rodion, a web developer. I make landing pages and websites for small businesses and startups.',
 		'about.p2':
 			'For over 3 years I have been building websites for business: leading projects from idea to launch, and alongside that working as a senior analyst at a marketing agency. That is why I think not only about code, but about how a site brings in money.',
-		'about.p3':
-			'Today I combine that experience with neural networks: AI speeds up the routine work, while decisions and checks stay with me. That’s why sites come out faster and cheaper, with the same quality.',
 		'about.f1.k':
 			'years of experience',
 		'about.f1.v':
@@ -83,9 +81,6 @@ export const sectionTranslations = {
 		'faq.3.q': 'Do you work with clients abroad? How do I pay?',
 		'faq.3.a':
 			'Yes. We can talk in English or Russian. Payment is by bank transfer or cryptocurrency (USDT). 50% upfront, 50% after delivery.',
-		'faq.4.q': 'You use neural networks — what about quality?',
-		'faq.4.a':
-			'AI speeds up routine work, but every decision and every line is checked by me. Before delivery I test the site on different screens and in Google PageSpeed, and show you the results.',
 		'faq.5.q': 'What happens after launch?',
 		'faq.5.a':
 			'7 days of free fixes. After that, small edits and support are available as a separate paid service, hourly or monthly.',
@@ -167,8 +162,6 @@ export const sectionTranslations = {
 		'about.p1': 'Я Родион, веб-разработчик. Делаю лендинги и сайты для малого бизнеса и стартапов.',
 		'about.p2':
 			'Более 3 лет делаю сайты для бизнеса: веду проекты от идеи до запуска и параллельно работал старшим аналитиком в маркетинговом агентстве. Поэтому думаю не только о коде, но и о том, как сайт приносит деньги.',
-		'about.p3':
-			'Сейчас совмещаю этот опыт с нейросетями: ИИ ускоряет рутину, а решения и проверка остаются за мной. Поэтому сайты получаются быстрее и дешевле при том же качестве.',
 		'about.f1.k':
 			'лет опыта в разработке и интернет-маркетинге',
 		'about.f1.v':
@@ -220,7 +213,7 @@ export const sectionTranslations = {
 		'pricing.3.f2': 'Чистый код с комментариями',
 		'pricing.3.f3': 'Подключение API и CMS',
 		'pricing.3.f4': 'Фиксированная цена после оценки',
-		'pricing.t1': 'Оплата: банковский перевод или криптовалюта (USDT).',
+		'pricing.t1': 'Оплата: банковский перевод.',
 		'pricing.t2': 'Цена и срок фиксируются до начала работы.',
 		'pricing.t3': 'Хостинг и домен оплачиваются отдельно, на ваш аккаунт.',
 
@@ -236,10 +229,7 @@ export const sectionTranslations = {
 			'Лендинг — 1–3 дня, сайт для бизнеса — до 1 недели. Срок во многом зависит от того, как быстро приходят тексты и ответы на вопросы.',
 		'faq.3.q': 'Работаете с зарубежными клиентами? Как платить?',
 		'faq.3.a':
-			'Да, общаюсь на русском и английском. Оплата — банковским переводом или криптовалютой (USDT). 50% вперёд, 50% после сдачи.',
-		'faq.4.q': 'Вы используете нейросети — что с качеством?',
-		'faq.4.a':
-			'ИИ ускоряет рутину, но каждое решение и каждую строку проверяю я. Перед сдачей тестирую сайт на разных экранах и в Google PageSpeed и показываю вам результаты.',
+			'Да, общаюсь на русском и английском. Оплата — банковским переводом. 50% вперёд, 50% после сдачи.',
 		'faq.5.q': 'Что после запуска?',
 		'faq.5.a':
 			'7 дней бесплатных правок. Дальше мелкие правки и поддержка — отдельной платной услугой, почасово или помесячно.',
