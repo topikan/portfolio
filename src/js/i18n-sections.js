@@ -112,7 +112,7 @@ export const sectionTranslations = {
 		'form.sending': 'Sending…',
 		'form.ok': 'Thank you! The request is sent — I’ll reply within a day.',
 		'form.mailto': 'Your mail app should open with the message. If not, write to the email on the left.',
-		'form.err.required': 'Please fill in the highlighted fields and tick the consent box.',
+		'form.err.required': 'Please fill in the highlighted fields (describe the project in at least 40 characters) and tick the consent box.',
 		'form.err.send': 'Could not send. Please try again or write directly.',
 		'form.err.noChannel': 'The form is not connected yet. Please contact me directly.',
 
@@ -261,7 +261,7 @@ export const sectionTranslations = {
 		'form.sending': 'Отправляю…',
 		'form.ok': 'Спасибо! Заявка отправлена — отвечу в течение суток.',
 		'form.mailto': 'Должна открыться почтовая программа с письмом. Если нет — напишите на почту слева.',
-		'form.err.required': 'Заполните подсвеченные поля и поставьте галочку согласия.',
+		'form.err.required': 'Заполните подсвеченные поля (опишите задачу минимум в 40 символов) и поставьте галочку согласия.',
 		'form.err.send': 'Не удалось отправить. Попробуйте ещё раз или напишите напрямую.',
 		'form.err.noChannel': 'Форма пока не подключена. Свяжитесь со мной напрямую.',
 

@@ -80,7 +80,7 @@ function initForm() {
 		// Подсветка пустых обязательных полей (свои стили вместо браузерных всплывашек).
 		let valid = true;
 		form.querySelectorAll('[required]').forEach((field) => {
-			const bad = field.type === 'checkbox' ? !field.checked : !field.value.trim();
+			const bad = field.type === 'checkbox' ? !field.checked : !field.value.trim() || (field.name === 'message' && field.value.trim().length < 40);
 			field.setAttribute('aria-invalid', String(bad));
 			if (bad) valid = false;
 		});
