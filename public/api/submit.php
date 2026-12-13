@@ -43,7 +43,11 @@ $budget = $clip($in['budget'] ?? '', 80);
 $message = $clip($in['message'] ?? '', 2000);
 $lang = ($in['lang'] ?? '') === 'en' ? 'en' : 'ru';
 
-if ($name === '' || $contact === '' || mb_strlen($message) < 40 || empty($in['consent'])) {
+if ($message !== '' && mb_strlen($message) < 40) {
+	out(422, ['ok' => false, 'error' => 'short']);
+}
+
+if ($name === '' || $contact === '' || $message === '' || empty($in['consent'])) {
 	out(422, ['ok' => false, 'error' => 'required']);
 }
 

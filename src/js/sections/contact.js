@@ -86,7 +86,8 @@ function initForm() {
 		});
 		if (!valid) {
 			form.querySelector('[aria-invalid="true"]')?.focus();
-			return setStatus('form.err.required', 'error');
+			const onlyShort = form.querySelectorAll('[aria-invalid="true"]').length === 1 && form.elements.message.value.trim() && form.elements.message.getAttribute('aria-invalid') === 'true';
+			return setStatus(onlyShort ? 'form.err.short' : 'form.err.required', 'error');
 		}
 
 		const data = {
@@ -115,6 +116,12 @@ function initForm() {
 					}),
 				});
 				const json = await res.json();
+				if (json.error === 'short') {
+					form.elements.message.setAttribute('aria-invalid', 'true');
+					form.elements.message.focus();
+					return setStatus('form.err.short', 'error');
+				}
+				if (json.error === 'required') return setStatus('form.err.required', 'error');
 				if (!res.ok || !json.ok) throw new Error(json.error || res.status);
 				form.reset();
 				setStatus('form.ok', 'ok');
