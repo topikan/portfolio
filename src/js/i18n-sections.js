@@ -138,7 +138,7 @@ export const sectionTranslations = {
 		'privacy.p1':
 			'Who processes data: Rodion Kazimov, self-employed (professional income tax payer), web developer; contacts are listed on this site. Effective from 14 November 2026.',
 		'privacy.p2':
-			'What I collect: only what you enter in the contact form — name, contact details (Telegram / email / WhatsApp), budget, project type and description. Nothing is collected without you sending the form.',
+			'What I collect: only what you enter in the contact form — name, contact details (Telegram / email / WhatsApp), budget, project type and description. When you send the form, a short anonymous hash of your IP address and browser is also saved (the address itself is not stored) — it helps me spot spam and repeated bot submissions. Nothing is collected without you sending the form.',
 		'privacy.p3':
 			'Why: solely to reply to your request, discuss and carry out the project. I do not sell the data and do not use it for advertising or mailing lists.',
 		'privacy.p4':
@@ -287,7 +287,7 @@ export const sectionTranslations = {
 		'privacy.p1':
 			'Кто обрабатывает данные: Родион Казимов, самозанятый (плательщик НПД), веб-разработчик; контакты указаны на сайте. Действует с 14 ноября 2026 года.',
 		'privacy.p2':
-			'Что собирается: только то, что вы вводите в форму заявки — имя, контакт (Telegram / email / WhatsApp), бюджет, тип проекта и описание задачи. Без отправки формы ничего не собирается.',
+			'Что собирается: только то, что вы вводите в форму заявки — имя, контакт (Telegram / email / WhatsApp), бюджет, тип проекта и описание задачи. При отправке формы также сохраняется короткий обезличенный хеш вашего IP-адреса и браузера (сам адрес не хранится) — он помогает отличать спам и повторные заявки от ботов. Без отправки формы ничего не собирается.',
 		'privacy.p3':
 			'Зачем: только чтобы ответить на заявку, обсудить и выполнить проект. Данные не продаются и не используются для рекламы или рассылок.',
 		'privacy.p4':

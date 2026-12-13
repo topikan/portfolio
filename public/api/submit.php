@@ -53,16 +53,38 @@ if (too_many('submit', 5, 3600)) {
 add_hit('submit');
 
 $pdo = db();
-$pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, message, lang) VALUES (?, ?, ?, ?, ?, ?, ?)')
-	->execute([date('Y-m-d H:i:s'), $name, $contact, $type, $budget, $message, $lang]);
+[$senderIp, $senderUa] = sender_tags();
+$page = mb_substr((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH), 0, 120);
+
+// Повтор: сколько заявок уже приходило с этого же IP / из этого же браузера.
+$st = $pdo->prepare('SELECT COUNT(*) FROM requests WHERE sender_ip = ?');
+$st->execute([$senderIp]);
+$sameIp = (int) $st->fetchColumn();
+$st = $pdo->prepare('SELECT COUNT(*) FROM requests WHERE sender_ua = ?');
+$st->execute([$senderUa]);
+$sameUa = (int) $st->fetchColumn();
+
+$pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, message, lang, sender_ip, sender_ua, page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+	->execute([date('Y-m-d H:i:s'), $name, $contact, $type, $budget, $message, $lang, $senderIp, $senderUa, $page]);
 $id = (int) $pdo->lastInsertId();
+
+// Признаки, на которые стоит обратить внимание (подсказка, а не приговор).
+$flags = [];
+$all = mb_strtolower($contact . ' ' . $message);
+if (preg_match('~whats\s*app|ватсап|вацап|вотсап|wa\.me|viber|вайбер~u', $all)) $flags[] = 'просит уйти в WhatsApp/Viber';
+if (mb_strlen($message) < 40) $flags[] = 'задача почти не описана';
+if (preg_match('~[a-z]+\.[a-z0-9]{4,6}@~i', $contact)) $flags[] = 'почта со случайным набором символов';
+if ($sameIp > 0) $flags[] = "уже {$sameIp} заявок с этого IP";
+elseif ($sameUa > 0) $flags[] = "браузер уже встречался ({$sameUa})";
 
 $text = "🆕 Новая заявка #{$id}\n\n"
 	. "Имя: {$name}\n"
 	. "Контакт: {$contact}\n"
 	. "Тип: {$type}\n"
 	. "Бюджет: {$budget}\n\n"
-	. $message;
+	. $message
+	. "\n\nОтправитель: ip#{$senderIp} · br#{$senderUa}"
+	. ($flags ? "\n⚠️ " . implode('; ', $flags) : '');
 if (!empty(cfg()['admin_url'])) {
 	$text .= "\n\n" . cfg()['admin_url'];
 }

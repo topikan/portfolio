@@ -46,6 +46,13 @@ function db(): PDO
 			status TEXT NOT NULL DEFAULT "new",
 			note TEXT NOT NULL DEFAULT ""
 		)');
+		// Отправитель заявки: короткие необратимые хеши (сам IP и браузер не хранятся).
+		$cols = array_column($pdo->query('PRAGMA table_info(requests)')->fetchAll(), 'name');
+		foreach (['sender_ip', 'sender_ua', 'page'] as $col) {
+			if (!in_array($col, $cols, true)) {
+				$pdo->exec('ALTER TABLE requests ADD COLUMN ' . $col . ' TEXT NOT NULL DEFAULT ""');
+			}
+		}
 		// Счётчики попыток (отправка формы и вход в админку) — по хешу IP, сам IP не хранится.
 		$pdo->exec('CREATE TABLE IF NOT EXISTS hits (
 			kind TEXT NOT NULL,
@@ -54,6 +61,15 @@ function db(): PDO
 		)');
 	}
 	return $pdo;
+}
+
+// Короткие метки отправителя для карточки заявки: 8 символов хеша IP и браузера.
+function sender_tags(): array
+{
+	$salt = cfg()['salt'] ?? 'salt';
+	$ip = substr(ip_hash(), 0, 8);
+	$ua = substr(hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . $salt), 0, 8);
+	return [$ip, $ua];
 }
 
 function ip_hash(): string
