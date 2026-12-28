@@ -75,7 +75,11 @@ $hasPhone = (bool) preg_match('~\+?\d[\d\s()-]{9,}~', $message);
 $st = $pdo->prepare("SELECT COUNT(*) FROM requests WHERE sender_ip = ? AND status = 'spam'");
 $st->execute([$senderIp]);
 $spamIp = (int) $st->fetchColumn();
-$isSpam = ($askMsg && $hasPhone && mb_strlen($message) < 140) || $spamIp > 0;
+$randMail = (bool) preg_match('~^[a-z]{8,}@|[a-z]+\.[a-z0-9]{4,6}@~i', $contact);
+$condPhrase = (bool) preg_match('~если не (отвеч|получ|дозвон|смогу|возьму)~u', mb_strtolower($message));
+// Спам только при сочетании признаков: одна просьба «пишите в WhatsApp» ещё не повод.
+$isSpam = ($askMsg && $hasPhone && mb_strlen($message) < 140 && ($randMail || $condPhrase))
+	|| ($spamIp > 0 && $askMsg && $hasPhone);
 $status = $isSpam ? 'spam' : 'new';
 
 $pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, message, lang, status, sender_ip, sender_ua, page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
