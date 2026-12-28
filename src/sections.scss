@@ -1488,3 +1488,11 @@ html[data-theme='light'] {
 		object-position: top center;
 	}
 }
+
+// Несколько ссылок в карточке работы (проект + видео).
+.works__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 20px;
+	margin-top: auto;
+}

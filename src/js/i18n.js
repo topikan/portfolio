@@ -70,6 +70,7 @@ const translations = {
 		'works.card.title': 'Project name',
 		'works.card.desc': 'A short description of the project and the result it delivered.',
 		'works.card.cta': 'View project',
+		'works.card.video': 'Watch video',
 
 		'meta.title': 'Rodion \u2014 Websites for business that bring clients',
 		'meta.description':
@@ -129,6 +130,7 @@ const translations = {
 		'works.card.title': 'Название проекта',
 		'works.card.desc': 'Короткое описание проекта и результата, которого удалось достичь.',
 		'works.card.cta': 'Смотреть проект',
+		'works.card.video': 'Смотреть видео',
 
 		'meta.title': 'Родион — сайты для бизнеса, которые приводят клиентов',
 		'meta.description':

@@ -69,6 +69,7 @@ if ($action !== '') {
 					'tags' => array_values(array_filter(array_map(static fn($t) => clean_str($t, 30), array_slice($tags, 0, 10)))),
 					'image' => clean_url($w['image'] ?? ''),
 					'url' => clean_url($w['url'] ?? ''),
+					'video' => clean_url($w['video'] ?? ''),
 				];
 			}
 		}
@@ -289,12 +290,12 @@ const views = {
       c.append(bi('Название',w,'title'), bi('Описание',w,'description',{area:true}));
       const tagsObj = { v:(w.tags||[]).join(', ') };
       const tg = field('Технологии через запятую (например: HTML, SCSS, JS)', tagsObj,'v'); tg.querySelector('input').addEventListener('input',()=>{ w.tags=tagsObj.v.split(',').map(s=>s.trim()).filter(Boolean); });
-      c.append(tg, field('Ссылка на проект (https://…)', w,'url'));
+      c.append(tg, field('Ссылка на проект (https://…)', w,'url'), field('Ссылка на видео-презентацию (YouTube и т.п., необязательно)', w,'video'));
       const ip = imagePicker(w,'image','thumb'); c.append(el('div',{class:'img-row'}, ip.img, ip.ctrls));
       c.append(el('div',{class:'row'}, trBtn(c), ...moveBtns(data.works,i,render), el('button',{class:'danger',type:'button',onclick:()=>{ if(confirm('Удалить проект?')){ data.works.splice(i,1); touch(); render(); } }},'Удалить')));
       box.append(c);
     });
-    box.append(el('button',{type:'button',onclick:()=>{ data.works.push({title:{ru:'',en:''},description:{ru:'',en:''},tags:[],image:'',url:''}); touch(); render(); }},'+ Добавить проект'));
+    box.append(el('button',{type:'button',onclick:()=>{ data.works.push({title:{ru:'',en:''},description:{ru:'',en:''},tags:[],image:'',url:'',video:''}); touch(); render(); }},'+ Добавить проект'));
     return box;
   },
   plans(){

@@ -62,19 +62,23 @@ function buildCard(project, index) {
 		.toUpperCase();
 	body.append(tags);
 
-	// Ссылка
-	const ctaText = `${t('works.card.cta')} \u2197`;
-	if (project?.url) {
-		const link = el('a', 'works__link', ctaText);
-		link.href = project.url;
+	// Ссылки: на проект и (необязательно) на видео-презентацию
+	const links = el('div', 'works__links');
+	const makeLink = (href, text) => {
+		if (!href) {
+			const dead = el('span', 'works__link works__link--disabled', text);
+			dead.setAttribute('aria-disabled', 'true');
+			return dead;
+		}
+		const link = el('a', 'works__link', text);
+		link.href = href;
 		link.target = '_blank';
 		link.rel = 'noopener noreferrer';
-		body.append(link);
-	} else {
-		const link = el('span', 'works__link works__link--disabled', ctaText);
-		link.setAttribute('aria-disabled', 'true');
-		body.append(link);
-	}
+		return link;
+	};
+	links.append(makeLink(project?.url, `${t('works.card.cta')} \u2197`));
+	if (project?.video) links.append(makeLink(project.video, `${t('works.card.video')} \u25B6`));
+	body.append(links);
 
 	card.append(thumb, body);
 	return card;
