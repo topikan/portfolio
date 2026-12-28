@@ -68,9 +68,23 @@ $st = $pdo->prepare('SELECT COUNT(*) FROM requests WHERE sender_ua = ?');
 $st->execute([$senderUa]);
 $sameUa = (int) $st->fetchColumn();
 
-$pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, message, lang, sender_ip, sender_ua, page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-	->execute([date('Y-m-d H:i:s'), $name, $contact, $type, $budget, $message, $lang, $senderIp, $senderUa, $page]);
+// Автоспам: короткая просьба «напишите в WhatsApp/Макс» с номером телефона вместо описания задачи
+// либо повтор с IP, с которого уже приходил спам. Заявка сохраняется (вкладка «Спам»), в Telegram не идёт.
+$askMsg = (bool) preg_match('~whats\s*app|ватсап|вацап|вотсап|wa\.me|viber|вайбер|макс|\bmax\b~u', mb_strtolower($message));
+$hasPhone = (bool) preg_match('~\+?\d[\d\s()-]{9,}~', $message);
+$st = $pdo->prepare("SELECT COUNT(*) FROM requests WHERE sender_ip = ? AND status = 'spam'");
+$st->execute([$senderIp]);
+$spamIp = (int) $st->fetchColumn();
+$isSpam = ($askMsg && $hasPhone && mb_strlen($message) < 140) || $spamIp > 0;
+$status = $isSpam ? 'spam' : 'new';
+
+$pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, message, lang, status, sender_ip, sender_ua, page) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+	->execute([date('Y-m-d H:i:s'), $name, $contact, $type, $budget, $message, $lang, $status, $senderIp, $senderUa, $page]);
 $id = (int) $pdo->lastInsertId();
+
+if ($isSpam) {
+	out(200, ['ok' => true]);
+}
 
 // Признаки, на которые стоит обратить внимание (подсказка, а не приговор).
 $flags = [];
