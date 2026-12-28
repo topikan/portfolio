@@ -26,7 +26,7 @@ function doPost(e) {
     var res = UrlFetchApp.fetch(url, {
       method: 'post',
       contentType: 'application/json',
-      payload: JSON.stringify({ chat_id: props.getProperty('TG_CHAT'), text: String(data.text || '').slice(0, 4000), disable_web_page_preview: true }),
+      payload: JSON.stringify({ chat_id: props.getProperty('TG_CHAT'), text: String(data.text || '').slice(0, 4000), disable_web_page_preview: true, disable_notification: !!data.silent }),
       muteHttpExceptions: true,
     });
     return out({ ok: res.getResponseCode() === 200, status: res.getResponseCode() });

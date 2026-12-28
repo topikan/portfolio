@@ -146,14 +146,14 @@ function http_post(string $url, array $opts): array
 	return [$res, $code, $err];
 }
 
-function telegram_send(string $text): bool
+function telegram_send(string $text, bool $silent = false): bool
 {
 	$c = cfg();
 
 	// 1) Реле через Google Apps Script (если Telegram недоступен с хостинга).
 	if (!empty($c['tg_relay_url'])) {
 		[$res, $code, $err] = http_post($c['tg_relay_url'], [
-			CURLOPT_POSTFIELDS => json_encode(['secret' => $c['tg_relay_secret'] ?? '', 'text' => $text], JSON_UNESCAPED_UNICODE),
+			CURLOPT_POSTFIELDS => json_encode(['secret' => $c['tg_relay_secret'] ?? '', 'text' => $text, 'silent' => $silent], JSON_UNESCAPED_UNICODE),
 			CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
 		]);
 		if ($res !== false && $code === 200 && strpos((string) $res, '"ok":true') !== false) {
@@ -171,6 +171,7 @@ function telegram_send(string $text): bool
 			'chat_id' => $c['tg_chat'],
 			'text' => $text,
 			'disable_web_page_preview' => true,
+			'disable_notification' => $silent ? 'true' : 'false',
 		],
 		CURLOPT_TIMEOUT => 8,
 	]);

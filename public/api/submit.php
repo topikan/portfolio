@@ -87,6 +87,7 @@ $pdo->prepare('INSERT INTO requests (created_at, name, contact, type, budget, me
 $id = (int) $pdo->lastInsertId();
 
 if ($isSpam) {
+	telegram_send("🚫 автоспам #{$id}: " . mb_substr($name, 0, 30) . ' · ' . mb_substr($message, 0, 60), true);
 	out(200, ['ok' => true]);
 }
 
