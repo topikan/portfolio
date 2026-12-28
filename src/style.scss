@@ -984,12 +984,8 @@ a {
 .services {
 	position: relative;
 	z-index: 2;
-	background: var(--color-bg);
 	padding-block: clamp(64px, 10vw, 120px);
 	overflow: hidden;
-	border-top-left-radius: 28px;
-	border-top-right-radius: 28px;
-	box-shadow: 0 -60px 100px -30px rgba(0, 0, 0, 0.85);
 
 	// Продолжение сетки из hero — статичная, без интерактивной подсветки
 	// (та завязана на курсор внутри .hero и специально не трогает эту

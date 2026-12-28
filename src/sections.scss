@@ -34,7 +34,6 @@ html {
 .sec {
 	position: relative;
 	z-index: 2;
-	background: var(--color-bg);
 	padding-block: clamp(36px, 5vw, 72px);
 
 	&__container {
@@ -784,7 +783,6 @@ html {
 	position: relative;
 	z-index: 2;
 	border-top: 1px solid var(--color-border);
-	background: var(--color-bg);
 
 	&__inner {
 		display: flex;
@@ -1104,7 +1102,6 @@ html {
 	overflow: visible;
 	visibility: visible;
 	padding-top: 0;
-	background: var(--color-bg);
 
 	.works__back {
 		display: none;
@@ -1495,4 +1492,132 @@ html[data-theme='light'] {
 	flex-wrap: wrap;
 	gap: 6px 20px;
 	margin-top: auto;
+}
+
+
+// ─── Всё ниже первого экрана лежит в .below: общий фон + мерцающие огоньки ───
+.below {
+	position: relative;
+	z-index: 2;
+	overflow: clip;
+	background: var(--color-bg);
+	border-top-left-radius: 28px;
+	border-top-right-radius: 28px;
+	box-shadow: 0 -60px 100px -30px rgba(0, 0, 0, 0.85);
+}
+
+.sparks {
+	position: sticky;
+	top: 0;
+	z-index: 0;
+	display: block;
+	width: 100%;
+	height: 100vh;
+	height: 100lvh;
+	margin-bottom: -100vh;
+	margin-bottom: -100lvh;
+	pointer-events: none;
+}
+
+:root[data-theme='light'] .below {
+	box-shadow: 0 -40px 80px -30px rgba(20, 40, 90, 0.18);
+}
+
+// ─── Контакты в шапке и подвале ───
+.hero__tg {
+	display: inline-grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	color: var(--color-text-muted);
+	transition: color 0.2s, background 0.2s;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--color-accent-text, #5b8cff);
+		background: var(--color-accent-soft);
+	}
+}
+
+.footer__brand {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.footer__contacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	margin: 0;
+
+	a {
+		color: var(--color-text);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: color 0.2s, border-color 0.2s;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--color-accent-text, #5b8cff);
+			border-color: currentColor;
+		}
+	}
+}
+
+// ─── Видео во всплывающем окне ───
+.video-modal {
+	width: min(960px, 94vw);
+	padding: 0;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 16px;
+	background: #000;
+	color: #fff;
+	overflow: visible;
+
+	&::backdrop {
+		background: rgba(3, 4, 8, 0.82);
+		backdrop-filter: blur(4px);
+	}
+
+	&__frame {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		border-radius: 16px;
+		overflow: hidden;
+
+		iframe {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			border: 0;
+		}
+	}
+
+	&__close {
+		position: absolute;
+		top: -44px;
+		right: 0;
+		width: 38px;
+		height: 38px;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.5);
+		color: #fff;
+		font-size: 24px;
+		line-height: 1;
+		cursor: pointer;
+	}
+}
+
+.works__links .works__link[data-video] {
+	color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+	.hero__tg {
+		display: none; // в мобильной шапке место занято, контакты есть в меню и подвале
+	}
 }

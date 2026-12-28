@@ -77,7 +77,11 @@ function buildCard(project, index) {
 		return link;
 	};
 	links.append(makeLink(project?.url, `${t('works.card.cta')} \u2197`));
-	if (project?.video) links.append(makeLink(project.video, `${t('works.card.video')} \u25B6`));
+	if (project?.video) {
+		const v = makeLink(project.video, `${t('works.card.video')} \u25B6`);
+		v.dataset.video = project.video;
+		links.append(v);
+	}
 	body.append(links);
 
 	card.append(thumb, body);
@@ -101,4 +105,61 @@ export function initWorks() {
 	render();
 	// Язык сменился — перерисовываем тексты карточек.
 	document.addEventListener('langchange', render);
+}
+
+
+// ─── Видео во всплывающем окне ───
+// YouTube открывается через youtube-nocookie (без cookie до нажатия play), Rutube — через его embed.
+// Если ссылка с другого сервиса, остаётся обычная ссылка в новой вкладке.
+function embedUrl(raw) {
+	try {
+		const u = new URL(raw);
+		const host = u.hostname.replace(/^www\./, '');
+		let id = '';
+		if (host === 'youtu.be') id = u.pathname.slice(1);
+		else if (host.endsWith('youtube.com')) {
+			id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{6,})/) || [])[1] || '';
+		}
+		if (/^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+		if (host === 'rutube.ru') {
+			const m = u.pathname.match(/\/(?:video|play\/embed)\/([a-f0-9]{16,})/i);
+			if (m) return `https://rutube.ru/play/embed/${m[1]}`;
+		}
+	} catch {
+		/* не ссылка */
+	}
+	return '';
+}
+
+export function initVideoModal() {
+	const dialog = document.querySelector('[data-video-modal]');
+	const frame = document.querySelector('[data-video-frame]');
+	if (!dialog || !frame || typeof dialog.showModal !== 'function') return;
+
+	const close = () => {
+		if (dialog.open) dialog.close();
+	};
+	dialog.addEventListener('close', () => {
+		frame.replaceChildren();
+	});
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog) close(); // клик по затемнению
+	});
+	dialog.querySelector('[data-video-close]')?.addEventListener('click', close);
+
+	document.addEventListener('click', (event) => {
+		const link = event.target.closest('a[data-video]');
+		if (!link) return;
+		const src = embedUrl(link.dataset.video);
+		if (!src) return; // другой сервис — обычный переход по ссылке
+		event.preventDefault();
+		const iframe = document.createElement('iframe');
+		iframe.src = src;
+		iframe.title = link.closest('.works__card')?.querySelector('.works__card-title')?.textContent || 'Video';
+		iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+		iframe.allowFullscreen = true;
+		iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+		frame.replaceChildren(iframe);
+		dialog.showModal();
+	});
 }

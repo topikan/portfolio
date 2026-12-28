@@ -8,7 +8,8 @@ import { initInteractiveGrid } from './js/effects/interactive-grid.js';
 import { initMobileMenu } from './js/nav/mobile-menu.js';
 import { initServices } from './js/sections/services.js';
 import { initHeroSnap } from './js/effects/hero-snap.js';
-import { initWorks } from './js/sections/works.js';
+import { initWorks, initVideoModal } from './js/sections/works.js';
+import { initSparks } from './js/effects/sparks.js';
 import { initFaq } from './js/sections/faq.js';
 import { initSmoothAnchors } from './js/effects/smooth-anchors.js';
 import { initContact, initAnalytics } from './js/sections/contact.js';
@@ -34,6 +35,8 @@ safeInit('hero-snap', initHeroSnap);
 safeInit('works', initWorks);
 safeInit('contact', initContact);
 safeInit('faq', initFaq);
+safeInit('video', initVideoModal);
+safeInit('sparks', initSparks);
 safeInit('smooth-anchors', initSmoothAnchors);
 // После стартовых блоков: подтягиваем правки из админки (работы, тарифы, FAQ, контакты, фото).
 safeInit('content', () => initContent().catch((error) => console.error('[content]', error)));

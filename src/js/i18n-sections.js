@@ -132,7 +132,7 @@ export const sectionTranslations = {
 		'reviews.rating':
 			'on YouDo, 41 reviews',
 		'reviews.note':
-			'Reviews of my website tasks on YouDo, published in the original Russian.',
+			'Reviews of my tasks on YouDo, in Russian; only spelling and punctuation were corrected. Originals are on YouDo.',
 		'reviews.link':
 			'All reviews on YouDo',
 
@@ -282,7 +282,7 @@ export const sectionTranslations = {
 		'reviews.rating':
 			'на YouDo, 41 отзыв',
 		'reviews.note':
-			'Отзывы по моим заданиям с сайтами на YouDo.',
+			'Отзывы по моим заданиям на YouDo; в тексте исправлены только орфография и пунктуация. Оригиналы — на YouDo.',
 		'reviews.link':
 			'Все отзывы на YouDo',
 
