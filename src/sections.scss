@@ -1102,6 +1102,8 @@ html {
 	overflow: visible;
 	visibility: visible;
 	padding-top: 0;
+	// Без своего фона (сетка и синее пятно давали резкую границу и перекрывали огоньки).
+	background: none;
 
 	.works__back {
 		display: none;
