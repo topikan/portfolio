@@ -13,8 +13,11 @@ function makeSprite(rgb, size = 32) {
 	c.width = c.height = size;
 	const g = c.getContext('2d');
 	const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-	grad.addColorStop(0, `rgba(${rgb},1)`);
-	grad.addColorStop(0.25, `rgba(${rgb},0.55)`);
+	// Чёткая яркая точка с очень узким ореолом (а не размытое пятно).
+	grad.addColorStop(0, 'rgba(255,255,255,1)');
+	grad.addColorStop(0.14, `rgba(${rgb},1)`);
+	grad.addColorStop(0.3, `rgba(${rgb},0.35)`);
+	grad.addColorStop(0.55, `rgba(${rgb},0)`);
 	grad.addColorStop(1, `rgba(${rgb},0)`);
 	g.fillStyle = grad;
 	g.fillRect(0, 0, size, size);
@@ -40,7 +43,7 @@ export function initSparks() {
 	const make = () => ({
 		x: Math.random() * w,
 		y: Math.random() * h,
-		r: 5 + Math.random() * 11, // размер ореола, px
+		r: 3 + Math.random() * 4, // размер точки с ореолом, px
 		s: Math.floor(Math.random() * sprites.length),
 		ph: Math.random() * Math.PI * 2,
 		sp: 0.35 + Math.random() * 0.9, // скорость мерцания
@@ -54,7 +57,7 @@ export function initSparks() {
 		h = canvas.clientHeight;
 		canvas.width = Math.round(w * dpr);
 		canvas.height = Math.round(h * dpr);
-		const count = Math.round(Math.min(60, Math.max(22, (w * h) / 26000)));
+		const count = Math.round(Math.min(90, Math.max(30, (w * h) / 17000)));
 		parts = Array.from({ length: count }, make);
 		draw(0);
 	};
@@ -77,9 +80,10 @@ export function initSparks() {
 					p.x = Math.random() * w;
 				}
 			}
-			const tw = reduced ? 0.7 : 0.5 + 0.5 * Math.sin(t * p.sp * 2 + p.ph);
+			const base = 0.5 + 0.5 * Math.sin(t * p.sp * 2 + p.ph);
+			const tw = reduced ? 0.7 : base * base; // резкие вспышки и паузы — как звёзды
 			ctx.globalAlpha = p.a * tw * k;
-			const size = p.r * (0.8 + 0.4 * tw);
+			const size = p.r * (0.7 + 0.5 * tw);
 			ctx.drawImage(sprites[p.s], p.x - size, p.y - size, size * 2, size * 2);
 		}
 		ctx.globalAlpha = 1;
