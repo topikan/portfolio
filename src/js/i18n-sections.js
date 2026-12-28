@@ -18,8 +18,8 @@ export const sectionTranslations = {
 		'about.f1.v':
 			'3+',
 		'about.f2.k':
-			'senior analyst at a marketing agency',
-		'about.f2.v': 'Senior',
+			'of free edits after launch',
+		'about.f2.v': '7 days',
 		'about.f3.k': 'working in two languages',
 		'about.f3.v': 'RU / EN',
 
@@ -168,8 +168,8 @@ export const sectionTranslations = {
 		'about.f1.v':
 			'3+',
 		'about.f2.k':
-			'аналитик в маркетинговом агентстве',
-		'about.f2.v': 'Senior',
+			'бесплатных правок после запуска',
+		'about.f2.v': '7 дней',
 		'about.f3.k': 'работаю на двух языках',
 		'about.f3.v': 'RU / EN',
 
